@@ -1,0 +1,29 @@
+name: Build and test
+
+on: [push, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: git make mingw-w64-x86_64-gcc
+      - run: make
+      - run: mkdir -p release && cp -r inventory.exe assets release/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StockSafe-windows
+          path: release/

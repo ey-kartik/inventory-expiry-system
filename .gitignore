@@ -1,0 +1,8 @@
+inventory
+inventory.exe
+test_inventory
+test_inventory.exe
+inventory.csv
+*.tmp
+*.bak
+deps/
